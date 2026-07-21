@@ -1,0 +1,41 @@
+[
+  {
+    "move": {
+      "from_region": "Brooklyn",
+      "from_hour": 20,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "recommended_driver_equivalents": 6
+    },
+    "approved_by": "Rohan Jauhari",
+    "approved_at": "2026-07-21T18:35:23.796893+00:00",
+    "notes": "DEMO ONLY. Per causal_analysis.py's honest verdict, this specific move should NOT be approved in a real deployment -- pressure at the Whistler BC receiver block does not track real delivery strain. Approved here only to demonstrate that the gate logs a named human and a timestamp, not to endorse the underlying move.",
+    "status": "EXECUTED (simulated -- no real driver-scheduling system is connected in this submission)"
+  },
+  {
+    "move": {
+      "from_region": "Brooklyn",
+      "from_hour": 20,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "recommended_driver_equivalents": 6
+    },
+    "approved_by": "Rohan Jauhari",
+    "approved_at": "2026-07-21T18:38:58.627226+00:00",
+    "notes": "DEMO ONLY. Per causal_analysis.py's honest verdict, this specific move should NOT be approved in a real deployment -- pressure at the Whistler BC receiver block does not track real delivery strain. Approved here only to demonstrate that the gate logs a named human and a timestamp, not to endorse the underlying move.",
+    "status": "EXECUTED (simulated -- no real driver-scheduling system is connected in this submission)"
+  },
+  {
+    "move": {
+      "from_region": "Brooklyn",
+      "from_hour": 20,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "recommended_driver_equivalents": 6
+    },
+    "approved_by": "Rohan Jauhari",
+    "approved_at": "2026-07-21T18:53:46.601625+00:00",
+    "notes": "DEMO ONLY. Per causal_analysis.py's honest verdict, this specific move should NOT be approved in a real deployment -- pressure at the Whistler BC receiver block does not track real delivery strain. Approved here only to demonstrate that the gate logs a named human and a timestamp, not to endorse the underlying move.",
+    "status": "EXECUTED (simulated -- no real driver-scheduling system is connected in this submission)"
+  }
+]

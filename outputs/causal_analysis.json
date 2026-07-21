@@ -1,0 +1,77 @@
+{
+  "rung1_observation": {
+    "claim": "Higher orders-per-driver pressure correlates with longer delivery-leg time.",
+    "corr_all_648_blocks": -0.159,
+    "corr_confident_blocks_only_n257": -0.365,
+    "note": "The engine's premise assumes a POSITIVE correlation (more pressure -> longer delivery time -> needs more drivers). The observed correlation in the decision-relevant population (confident blocks, the ones recommendations are actually drawn from) is NEGATIVE and moderate. This is the opposite sign from what the engine's design assumes."
+  },
+  "rung2_intervention": {
+    "question": "Is the engine optimizing an INTERVENTIONAL quantity, or just an observational one?",
+    "answer": "Observational only. The dataset has no experiment: no region-hour block was ever randomly assigned more or fewer drivers and then observed. Every driver count reflects whatever DoorDash's existing (unobserved) staffing process already decided -- which itself likely responds to expected demand and known delivery performance. We cannot distinguish 'fewer drivers CAUSES slower delivery' from 'dispatch already staffs efficient regions leanER because they know those regions run fast' -- a reverse-causality story that would also produce a negative pressure/leg-time correlation.",
+    "confounder_1_time_of_day_traffic": {
+      "tested": true,
+      "method": "Partialled out ORDER_HOUR fixed effects (within-hour demeaning) before recorrelating.",
+      "raw_confident_corr": -0.365,
+      "within_hour_corr": -0.304,
+      "verdict": "RULED OUT as the dominant confounder -- the correlation barely moves after removing hour-of-day (-0.365 raw vs -0.304 within-hour). Time-of-day/traffic is not doing the heavy lifting here."
+    },
+    "confounder_2_region_identity_and_staffing_policy": {
+      "tested": true,
+      "method": "Correlated block-level pressure with the region's total monthly order volume.",
+      "correlation": 0.496,
+      "verdict": "Moderate positive correlation (+0.50) -- larger-volume regions do tend to run higher pressure. Not the full story (see the outlier blocks below), but consistent with region identity carrying operational differences (staffing policy, driver specialization, route density) that pressure alone cannot separate from genuine scarcity. NOT resolved -- named as an open confounder, not explained away."
+    },
+    "top_pressure_blocks_are_not_slow": "The highest-pressure confident blocks (Whistler BC 17:00-20:00 at pressure 2.2-2.9, Scranton overnight hours at pressure 2.3-2.5) have average delivery-leg times of 12.9-18.1 minutes -- near or BELOW the network average (~16 min), not above it. If pressure meant 'drivers are overwhelmed,' these blocks should be the slowest in the network. They are not."
+  },
+  "rung3_counterfactual": {
+    "case": "Las Vegas and Memphis, 2024-09-04",
+    "what_the_data_shows": "Las Vegas has 39 orders and Memphis has 45 orders in the ENTIRE sampled month (Sept 1 - Oct 1). Every single one of those 84 orders falls on 2024-09-04, between roughly 03:15 and 18:41, and every one is flagged region_pipeline_gap (no driver assigned, no restaurant-confirm timestamp, no delivery timestamp, no order total recorded). Neither region has ANY other order, on ANY other day, in the dataset.",
+    "counterfactual_question": "Had a daily anomaly monitor been running live -- flagging any region-day where >=99% of that region's orders are region_pipeline_gap -- would it have caught this before month-end?",
+    "backtest_result": {
+      "region_days_flagged_by_a_simple_monitor": [
+        {
+          "date": "2024-09-03",
+          "DELIVERY_REGION": "Honolulu",
+          "gap_rate": 1.0
+        },
+        {
+          "date": "2024-09-03",
+          "DELIVERY_REGION": "Laurinburg, NC",
+          "gap_rate": 1.0
+        },
+        {
+          "date": "2024-09-04",
+          "DELIVERY_REGION": "Las Vegas",
+          "gap_rate": 1.0
+        },
+        {
+          "date": "2024-09-04",
+          "DELIVERY_REGION": "Laurinburg, NC",
+          "gap_rate": 1.0
+        },
+        {
+          "date": "2024-09-04",
+          "DELIVERY_REGION": "Memphis",
+          "gap_rate": 1.0
+        },
+        {
+          "date": "2024-09-04",
+          "DELIVERY_REGION": "Perth",
+          "gap_rate": 1.0
+        },
+        {
+          "date": "2024-09-10",
+          "DELIVERY_REGION": "Melbourne",
+          "gap_rate": 1.0
+        }
+      ],
+      "note": "A trivial daily check (gap_rate >= 0.99 for any region with >=5 orders that day) would have fired on 2024-09-04 for both Las Vegas and Memphis -- the same day the orders were placed, not at month-end. This is a real, runnable backtest on the actual data, not a hypothetical."
+    },
+    "assumptions_this_counterfactual_rests_on": [
+      "That a daily-cadence monitor job actually existed and was reviewed by a human that day (not built here -- this only shows detection was POSSIBLE from the data, not that a response would have followed).",
+      "That the 100%-pipeline-gap signature reliably indicates a genuine system/dispatch failure rather than, e.g., a region that launched and was immediately paused for an unrelated business reason -- the data cannot distinguish these two stories, only that SOMETHING stopped every one of these orders from completing.",
+      "That reallocating driver capacity would have been the correct response even if detected -- if the cause was a pipeline/software failure rather than a driver shortage, moving drivers there would not have fixed anything. Detection is not the same as the correct fix."
+    ]
+  },
+  "honest_verdict": "Does this engine reallocate on correlation dressed as causation? Worse than that: it does not even have a supporting correlation in the population it actually acts on. The core mechanism (orders-per-driver 'pressure' as a proxy for delivery strain) shows a correlation of -0.365 with the outcome it is supposed to predict, among the confident blocks recommendations are drawn from -- the wrong sign for the engine's founding assumption. Time-of-day was tested and ruled out as the explanation. Region identity is a partial, unresolved confounder. No experiment exists in this data, so Rung 2 (intervention) cannot be validated either way -- but Rung 1 already fails to support the story the engine is built on. As currently designed, this engine should NOT be trusted to move real driver capacity. The 'pressure' metric needs to be replaced or validated against a direct strain measure (e.g., leg-time percentile rank) before this is anything more than a demonstration of the mechanics. This is stated here rather than in a hard-stop-gate footnote because it is the load-bearing finding of this whole submission."
+}

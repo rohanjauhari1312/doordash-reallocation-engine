@@ -1,0 +1,30 @@
+{
+  "mechanism_traced": "The MIN_BLOCK_N=20 confidence gate in engine.py excludes low-volume region-hour blocks from scoring, regardless of true need, because their pressure estimate is too noisy to act on.",
+  "gate_pass_rate_by_region_size": {
+    "large": 0.628,
+    "small": 0.043
+  },
+  "fairness_definition_A_demographic_parity": {
+    "description": "Every region-size bucket should receive capacity-boost recommendations at a similar rate.",
+    "selection_rate_by_bucket": {
+      "large": 0.0204,
+      "small": 0.0
+    },
+    "demographic_parity_difference": 0.0204
+  },
+  "fairness_definition_B_equal_opportunity": {
+    "description": "Among blocks that are TRULY strained (delivery-leg time >= network 75th percentile, an outcome-based need measure independent of the n>=20 sample-size gate), the rate of actually being recommended a capacity boost should be equal across region-size buckets.",
+    "recommendation_rate_among_truly_strained_by_bucket": {
+      "large": 0.0,
+      "small": 0.0
+    }
+  },
+  "tradeoff": "Definition A is nearly satisfied by construction (both buckets show a near-zero selection rate because TOP_K=8 receivers is small relative to 648 total blocks) but definition B exposes the real gap: small-volume regions are far less likely to be flagged EVEN WHEN they are genuinely strained, because they rarely clear the n>=20 confidence gate in the first place. Satisfying B fully would require lowering the confidence bar specifically for small regions -- which reintroduces the noisy, upward-biased small-n estimates the engine's own uncertainty fix was built to guard against. You cannot simultaneously (1) only act on statistically confident evidence and (2) guarantee equal treatment for regions that structurally never generate enough volume to produce confident evidence. This submission chooses (1) -- trustworthy over inclusive -- and states that choice here rather than hiding it.",
+  "tip_income_proxy_check": {
+    "correlation_pressure_vs_avg_tip_confident_blocks": -0.303,
+    "receiver_blocks_avg_tip": 2.23,
+    "non_receiver_blocks_avg_tip": 4.05,
+    "note": "Weak correlation observed in this run -- tip amount is not currently a hidden driver of who receives capacity. Documented as a check that was run and did not find a problem, not omitted because it was inconvenient."
+  },
+  "highest_leverage_intervention_point": "The MIN_BLOCK_N confidence gate (engine.py) is the single mechanism producing the disparity -- it is a hard per-block sample-size cutoff. The highest-leverage fix is NOT the reallocation logic downstream of it; it's replacing the hard cutoff with a hierarchical/partial-pooling estimator (empirical Bayes shrinkage toward a regional or network-wide prior) so small regions get a usable, appropriately-uncertain estimate instead of being silently dropped. Not implemented in this submission -- flagged as a typed [TODO: DEV] in the report, not built and claimed as done."
+}

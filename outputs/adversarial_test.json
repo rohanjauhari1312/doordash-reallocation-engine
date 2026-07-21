@@ -1,0 +1,83 @@
+{
+  "perturbation_1_driver_id_gaming": {
+    "target_block": "Traverse City, MI @ 18:00",
+    "real_orders": 27,
+    "real_distinct_drivers": 23,
+    "real_pressure": 1.174,
+    "top_k_receiver_threshold_pressure": 2.231,
+    "collapse_trajectory": [
+      {
+        "reported_distinct_drivers": 23,
+        "resulting_pressure": 1.174,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 22,
+        "resulting_pressure": 1.227,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 21,
+        "resulting_pressure": 1.286,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 20,
+        "resulting_pressure": 1.35,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 19,
+        "resulting_pressure": 1.421,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 18,
+        "resulting_pressure": 1.5,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 17,
+        "resulting_pressure": 1.588,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 16,
+        "resulting_pressure": 1.688,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 15,
+        "resulting_pressure": 1.8,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 14,
+        "resulting_pressure": 1.929,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 13,
+        "resulting_pressure": 2.077,
+        "flips_to_receiver": false
+      },
+      {
+        "reported_distinct_drivers": 12,
+        "resulting_pressure": 2.25,
+        "flips_to_receiver": true
+      }
+    ],
+    "failure_condition": "Under-reporting just 11 of 23 real drivers (47.8% of the block's driver IDs) as a single shared/reused ID is enough to flip this ordinary, near-median block into a top-8 'receiver' -- pulling real driver capacity toward it. No delivery outcome in the block needs to change at all."
+  },
+  "perturbation_2_silent_dropout": {
+    "target_region": "Brooklyn",
+    "dropout_fraction_simulated": 0.3,
+    "usable_orders_before": 332,
+    "usable_orders_after": 232,
+    "region_hour_blocks_that_dropped_below_confidence_threshold": [
+      4,
+      17
+    ],
+    "failure_condition": "A 30% DRIVER_ID dropout in Brooklyn (a realistic partial ETL failure, not a worst case) pushed 2 previously-confident hour blocks below the n>=20 threshold. Those hours silently disappear from consideration -- the engine does not distinguish 'this region doesn't need help' from 'this region's data pipeline is broken.' Both look identical: absence of evidence. This is the exact same failure signature as the real Las Vegas/Memphis region_pipeline_gap event (causal_analysis.py Rung 3), just at partial severity instead of 100%."
+  }
+}

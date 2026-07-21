@@ -1,0 +1,169 @@
+{
+  "objective": "Move driver capacity from region-hour blocks with low orders-per-driver toward blocks with high orders-per-driver, to reduce average delivery-leg time under a fixed total driver pool.",
+  "objective_leaves_out": [
+    "Whether a driver can actually relocate to another region on short notice.",
+    "The cost of recruiting/incentivizing drivers into a new region.",
+    "Whether high pressure is CAUSED by driver scarcity or by something capacity reallocation cannot fix (traffic, distance, prep bottlenecks) -- see causal_analysis.py.",
+    "Equity across regions of very different baseline size -- see bias_audit.py."
+  ],
+  "min_block_n_for_confidence": 20,
+  "total_blocks_scored": 648,
+  "blocks_below_confidence_threshold": 391,
+  "network_median_pressure_confident_blocks": 1.174,
+  "recommended_moves": [
+    {
+      "from_region": "Brooklyn",
+      "from_hour": 20,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 6,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.71,
+        1.29
+      ]
+    },
+    {
+      "from_region": "Brooklyn",
+      "from_hour": 23,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 8,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.75,
+        1.25
+      ]
+    },
+    {
+      "from_region": "Lubbock",
+      "from_hour": 20,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 4,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.66,
+        1.34
+      ]
+    },
+    {
+      "from_region": "Minneapolis",
+      "from_hour": 18,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 5,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.69,
+        1.31
+      ]
+    },
+    {
+      "from_region": "Lakeland",
+      "from_hour": 18,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 6,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.7,
+        1.3
+      ]
+    },
+    {
+      "from_region": "Lake Tahoe, CA",
+      "from_hour": 23,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 4,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.66,
+        1.34
+      ]
+    },
+    {
+      "from_region": "Brooklyn",
+      "from_hour": 4,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 4,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.66,
+        1.34
+      ]
+    },
+    {
+      "from_region": "Brooklyn",
+      "from_hour": 0,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 18,
+      "to_pressure": 2.89,
+      "recommended_driver_equivalents": 3,
+      "to_block_ci_90": [
+        2.35,
+        3.43
+      ],
+      "from_block_ci_90": [
+        0.69,
+        1.31
+      ]
+    },
+    {
+      "from_region": "Brooklyn",
+      "from_hour": 0,
+      "from_pressure": 1.0,
+      "to_region": "Whistler, BC",
+      "to_hour": 17,
+      "to_pressure": 2.79,
+      "recommended_driver_equivalents": 2,
+      "to_block_ci_90": [
+        2.27,
+        3.3
+      ],
+      "from_block_ci_90": [
+        0.69,
+        1.31
+      ]
+    }
+  ],
+  "do_not_trust": "391 of 648 region-hour blocks have fewer than 20 orders in the sampled month. Their pressure estimates are not used for recommendations -- the confidence interval is too wide to act on."
+}

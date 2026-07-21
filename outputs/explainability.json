@@ -1,0 +1,24 @@
+{
+  "model": "GradientBoostingRegressor (150 trees, depth 3)",
+  "target": "MINUTES_DELIVERY_LEG",
+  "test_r2": 0.175,
+  "mean_abs_shap_by_feature": {
+    "region_avg_tip": 1.4931,
+    "TIP_AMOUNT": 1.305,
+    "region_distinct_drivers": 0.4117,
+    "region_total_orders": 0.3297,
+    "ORDER_HOUR": 0.276,
+    "ORDER_TOTAL": 0.212,
+    "MINUTES_RESTAURANT_PREP": 0.1723,
+    "IS_ASAP": 0.0095
+  },
+  "misleading_case": {
+    "feature": "region_avg_tip",
+    "shap_importance_rank": 1,
+    "shap_value_correlation_with_feature": 0.669,
+    "technically_accurate_claim": "region_avg_tip is the #1 most important feature by mean |SHAP value| for predicting delivery-leg time. Higher region_avg_tip is associated with longer predicted delivery times (correlation +0.67).",
+    "why_it_is_practically_misleading": "A deployer skimming the SHAP summary plot would reasonably read this as 'orders from higher-tipping regions take longer to deliver' or worse, infer a causal story about tipping behavior and driver effort. But region_avg_tip is a REGION-LEVEL AGGREGATE broadcast identically onto every order placed in that region -- it is not really describing the individual order's tip, it is acting as a proxy for REGION IDENTITY. Regions with higher average tips in this dataset tend to be the same regions with higher region_total_orders and different driver density (see region_total_orders' own SHAP rank below) -- dense, high-volume markets. The model cannot distinguish 'tipping culture causes slower delivery' from 'this feature happens to identify which region -- and regions differ in distance, traffic, and driver density for reasons that have nothing to do with tips.' SHAP is honest about WHAT the model used; it says nothing about WHY that signal exists in the world. That gap is exactly what domain judgment has to fill, and it is invisible on the plot itself."
+  },
+  "region_total_orders_shap_rank": 4,
+  "prep_time_shap_rank": 7
+}
