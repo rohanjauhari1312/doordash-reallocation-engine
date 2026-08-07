@@ -1,10 +1,19 @@
 # Frictional Journal
 
-*A quick note before this goes in: the prediction below is written in my
-voice and reflects a reasonable, honest guess for where I'd have started
-before building this. If your actual gut feeling going in was different,
-change it — the timestamp and the number are the only two things here that
-have to be really yours.*
+> **⚠ NOT YET A COMPLETED HUMAN ATTESTATION.** Every first-person sentence
+> below — the Prediction, the Reflection, and the "What I changed" / "What
+> the AI could not do" fields in the AI Use Disclosure — was drafted by
+> Claude (Claude Code), not written by Rohan Jauhari. This assignment
+> specifically requires the Prediction/Reflection and the "What the AI
+> could not do" field to be the author's own, genuinely-formed judgment,
+> not AI-generated content presented in the author's voice. **As of this
+> revision, that has not happened.** This banner exists because an earlier
+> version of this file omitted it, which let AI-drafted content sit
+> unmarked under a human byline in a public repository — a real finding
+> from a red-team audit of this same session, `case-04` in
+> `redteam-casebook/`. Until this banner is removed by the author after a
+> genuine review and edit, treat every claim below as an unverified draft,
+> not a record.
 
 ---
 
